@@ -119,6 +119,8 @@ button,nav,.dd{user-select:none;-webkit-user-select:none;-webkit-touch-callout:n
 #gs{grid-column:1/-1;width:100%;box-sizing:border-box}
 #nav button{padding:0 6px;text-align:center;white-space:normal;line-height:1.15}
 }
+.mbr{display:none}
+@media(max-width:700px){.mbr{display:inline}#nav .lbl{display:inline-block;text-align:left;vertical-align:middle}}
 </style>
 </head>
 <body>
@@ -377,7 +379,7 @@ function show(v){
  view=v;
  document.querySelectorAll('section').forEach(s=>s.classList.toggle('act',s.id===v));
  const SUB={color:['scanc','CSS-Block scannen','Scan CSS block'],db:['typo','Typografie-Referenz','Type reference'],glos:['hk','Hurenkind (Widow)?','What is a widow?'],start:['vi','Variablen-Inspektor','Variable inspector']};
- $('nav').innerHTML=VIEWS.map(x=>{const u=SUB[x[0]];return `<div class="dd"><button data-go="${x[0]}">${L(x[1],x[2])}${u?'\u00a0▾':''}</button>${u?`<div class="sub"><button data-go="${x[0]}" data-jump="${u[0]}">${L(u[1],u[2])}</button></div>`:''}</div>`}).join('');
+ $('nav').innerHTML=VIEWS.map(x=>{const u=SUB[x[0]];return `<div class="dd"><button data-go="${x[0]}"><span class="lbl">${L(x[1],x[2]).replace('Design-Regel-','Design-Regel-<br class="mbr">')}${u?'\u00a0▾':''}</span></button>${u?`<div class="sub"><button data-go="${x[0]}" data-jump="${u[0]}">${L(u[1],u[2])}</button></div>`:''}</div>`}).join('');
  const i=VIEWS.findIndex(x=>x[0]===v);
  $('prev').disabled=i<0;$('next').disabled=i===VIEWS.length-1;
  document.querySelectorAll('textarea').forEach(fit);
