@@ -121,6 +121,8 @@ button,nav,.dd{user-select:none;-webkit-user-select:none;-webkit-touch-callout:n
 }
 .mbr{display:none}
 @media(max-width:700px){.mbr{display:inline}#nav .lbl{display:inline-block;text-align:left;vertical-align:middle}}
+button,button *,.dd,.dd *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(hover:none){button:not(.strip):not([style]):active,button.tap:not(.strip):not([style]),#nav button:active,#nav button.tap{background:#0284C7!important;color:#FFFFFF!important}}
 </style>
 </head>
 <body>
@@ -445,6 +447,10 @@ const move=d=>{const i=VIEWS.findIndex(x=>x[0]===view)+d;show(i<0?'home':VIEWS[i
 $('prev').onclick=()=>move(-1);
 $('next').onclick=()=>move(1);
 document.addEventListener('click',e=>{if(!e.target.closest('.dd'))document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'))});
+document.addEventListener('touchstart',()=>{},{passive:true});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!matchMedia('(hover:none)').matches)return;
+ const t=b.isConnected&&b.offsetParent?b:b.dataset.go&&document.querySelector(`#nav button[data-go="${b.dataset.go}"]`);
+ if(t){t.classList.add('tap');setTimeout(()=>t.classList.remove('tap'),300)}});
 $('ctpl').onclick=e=>copy($('tpl').textContent,e.target);
 const tidy=()=>document.querySelectorAll('p').forEach(el=>el.childNodes.forEach(n=>{if(n.nodeType===3){const t=n.nodeValue.replace(/([.!?]) (?=[A-ZÄÖÜ„“])/g,'$1\n');if(t!==n.nodeValue)n.nodeValue=t}}));
 new MutationObserver(tidy).observe(document.body,{childList:true,subtree:true});
