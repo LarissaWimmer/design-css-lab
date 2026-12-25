@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech- &amp; Design-System-Datenbank</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Inter:wght@400;600;700&family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0B0D12;color:#F1F5F9;font-family:Poppins,system-ui,sans-serif;font-size:1rem;font-weight:400;line-height:1.6;hyphens:none;overflow-wrap:break-word}
+header,main{max-width:66rem;margin:auto;padding:16px 20px}
+h1,h2,h3{text-wrap:balance;margin:0 0 16px;font-weight:700}
+h1,h2{font-size:1.5rem}h3{font-size:1rem}
+p,li,dd{text-wrap:pretty}
+.hint,label,small,.badge{font-size:.85rem;color:#CBD5E1;font-weight:400}
+.badge{display:inline-block;background:#2B3B55;border-radius:6px;padding:2px 10px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:16px}
+.card{background:#131720;border:1px solid #222836;border-radius:12px;padding:20px;margin-bottom:16px;min-width:0}
+button,input,select,textarea{font:inherit;color:#F1F5F9;border-radius:8px}
+button{height:42px;border:none;background:#2B3B55;padding:0 16px;font-weight:600;cursor:pointer}
+
+input,select{height:42px;padding:0 12px}
+input,select,textarea{background:#0B0D12;border:1px solid #2B3B55;max-width:100%}
+input[type=color]{width:64px;padding:4px}
+textarea{width:100%;min-height:160px;padding:12px;margin-bottom:12px}
+label{display:grid;gap:4px}
+:focus-visible{outline:3px solid #0284C7;outline-offset:2px}
+pre,code{font-family:ui-monospace,monospace;font-size:.85rem;font-weight:400;line-height:1.5}
+pre{white-space:pre-wrap;background:#0B0D12;padding:12px;border-radius:8px}
+.line{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #222836}
+.sw{height:72px;border-radius:8px;margin-bottom:8px;border:1px solid #222836}
+section{display:none}section.act{display:block}
+q{display:inline-block}
+h1,h2{text-transform:uppercase}
+button,input,select,textarea,.card,.sw,.badge,pre,.box,.box div{border-radius:4px}
+input[type=number]{-webkit-appearance:none;-moz-appearance:textfield;appearance:none}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+section>*,.card,.grid,.row{margin-top:24px;margin-bottom:20px}
+.grid>.card,.card>:first-child{margin-top:0}.grid>.card{margin-bottom:0}
+.home{margin-bottom:24px}
+#nav{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}
+#nav button{height:auto;min-height:42px;padding:4px 8px}
+#units .grid{grid-template-columns:repeat(3,1fr)}
+.six{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.six button{border-bottom:8px solid;padding:0;font-size:.85rem}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.strips{display:flex;gap:4px}
+button.strip{flex:1;min-width:0;height:76px;padding:0;border-radius:2px;border:1px solid #222836;color:#fff;text-shadow:0 0 4px #000}
+.warn{border-left:4px solid #F59E0B;padding-left:12px}
+.f1{font-family:Montserrat,sans-serif}.f2{font-family:Inter,sans-serif}.f3{font-family:Roboto,sans-serif}
+.s1{font-size:1.5rem}.s2{font-size:1rem}.s3{font-size:.85rem}.w7{font-weight:700}.w6{font-weight:600}.w4{font-weight:400}
+.box{padding:16px;text-align:center}
+.m{background:#4A3315;border:2px dashed #F59E0B}.b{background:#131720;border:10px solid #0284C7}.p{background:#14432F}.c{background:#2B3B55}
+@media(max-width:700px){#units .grid,.three,#nav{grid-template-columns:1fr}.two{gap:8px}}
+header,main{max-width:82rem}
+button{width:12.5rem;max-width:100%;height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;padding:0 14px;font-size:.85rem;font-weight:400}
+.card h2{font-weight:600}
+#nav{grid-template-columns:repeat(6,12.5rem);justify-content:space-between;gap:8px}
+#nav button{height:42px;min-height:0;padding:0 14px}
+.six button{width:auto;padding:0}button.strip{width:auto;padding:0;text-align:center}
+#tiles{grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr}
+#tiles .card,#fonts .card{display:flex;flex-direction:column}
+#tiles h2{min-height:3.2em}#tiles p{min-height:3.2em}
+#tiles button,#fonts button{margin-top:auto}
+#units .card .row{display:grid;grid-template-columns:1fr}
+#units h3{white-space:nowrap}
+.three .hint{min-height:3.2em}
+#gl{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1310px){#nav{grid-template-columns:repeat(3,12.5rem)}}
+@media(max-width:900px){#tiles{grid-template-columns:repeat(2,1fr)}#units .grid{grid-template-columns:1fr}}
+@media(max-width:700px){#nav{grid-template-columns:repeat(2,minmax(0,12.5rem))}#nav button{padding:0 6px}#tiles,#gl{grid-template-columns:1fr}}
+button,#nav button{text-align:center;background:#172A3A;border:1px solid #38BDF8}
+button:not(:disabled):active{background:#38BDF8;border-color:#38BDF8}
+button.strip{border-color:#222836}
+button:disabled{opacity:.4;cursor:default}
+.six button{height:auto;min-height:42px;white-space:normal;padding:4px}
+textarea{resize:none;field-sizing:content;min-height:0;overflow:auto}
+#code{min-height:160px;max-height:60vh}
+.box{position:relative;padding:40px}.box.c{padding:16px}
+.box .tag{position:absolute;top:8px;left:0;right:0;line-height:24px}
+p{white-space:pre-line}
+.pill{padding:4px 10px;border-radius:4px;background:rgba(241,245,249,.92)}
+.six{grid-template-columns:repeat(8,1fr)}
+.sel{text-align:center;font-size:.85rem;color:#CBD5E1}
+.six button,.six button:not(:disabled):active{width:56px;height:42px;min-height:0;border:none;padding:0;background:var(--c)}
+.wheel{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+#wheel{width:176px;height:176px;border-radius:50%;touch-action:none;cursor:crosshair}
+#so button{display:flex;align-items:center;gap:10px;padding-left:10px}
+.chip{width:24px;height:24px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.dd{position:relative}.dd>button{width:100%}
+.sub{display:none;position:absolute;top:100%;left:0;right:0;z-index:5;padding-top:4px}
+.dd:hover .sub,.dd:focus-within .sub{display:block}
+.sub button{width:100%}
+@media(max-width:700px){.six{grid-template-columns:repeat(4,1fr)}}
+:root{--line:linear-gradient(90deg,#38BDF8,#3533CD);--ink:linear-gradient(90deg,#38BDF8,#7C83FF)}
+h1,h2{background:var(--ink);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;max-width:100%}
+.card{border:1px solid transparent;background:linear-gradient(#000,#000) padding-box,var(--line) border-box}
+input:not(#gs),select,textarea{border-color:#38BDF8}
+button:not(.strip),#nav button{border:1px solid transparent;color:transparent;background:var(--ink) text,linear-gradient(#000,#000) padding-box,var(--line) border-box;-webkit-background-clip:text,padding-box,border-box;background-clip:text,padding-box,border-box}
+button:not(.strip):not(:disabled):hover,button:not(.strip):not(:disabled):active,#nav button:hover,#nav button:active{color:#fff;border-color:#7C3AED;background:var(--line);-webkit-background-clip:border-box;background-clip:border-box}
+section>h2{margin-bottom:24px}section>:last-child{margin-bottom:0}#steps{margin-top:24px}
+.wheel{margin:32px 0}
+#quick{grid-template-columns:repeat(9,1fr);margin-bottom:32px}
+#quick button,#quick button:hover,#quick button:active{width:28px;height:76px;border:none;background:var(--c)}
+@media(max-width:700px){#quick{grid-template-columns:repeat(3,1fr)}}
+#quick button,#quick button:hover,#quick button:active{display:block;width:100%;height:28px;border-radius:2px;margin-bottom:6px}
+#co>h3{border-top:1px solid #222836;padding-top:18px;margin-top:20px}
+#nav button{padding:0 10px;overflow:visible;text-overflow:clip}
+</style>
+</head>
+<body>
+<header>
+<div class="row" style="justify-content:flex-end"><button data-lang="de" class="on">DE</button><button data-lang="en">EN</button></div>
+<h1 data-en="Tech &amp;&nbsp;Design System Database">Tech- &amp;&nbsp;Design-System-Datenbank</h1>
+<div class="row home"><button data-go="home" data-en="Back to home">Zurück zur Startseite</button><input id="gs" type="search" aria-label="Suche / Search" placeholder="Suchen / Search"></div><div id="sr"></div>
+<nav class="row" id="nav"></nav>
+</header>
+<main>
+<section id="home"><div class="grid" id="tiles"></div></section>
+
+<section id="units">
+<h2 data-en="Unit bridge">Einheiten-Brücke</h2>
+<div class="grid">
+<div class="card"><h3 data-en="Typography">Typografie</h3><div class="row">
+<label><span data-en="Value">Wert</span><input id="tv" type="number" step="any" value="12"></label>
+<label><span data-en="Unit">Einheit</span><select id="tu"><option>pt</option><option>px</option><option>rem</option><option>%</option></select></label>
+<label><span data-en="Base size (px)">Basisgröße (px)</span><input id="base" type="number" value="16"></label></div><div id="to"></div></div>
+<div class="card"><h3>Print ↔ Screen</h3><div class="row">
+<label><span data-en="Value">Wert</span><input id="pv" type="number" step="any" value="210"></label>
+<label><span data-en="Unit">Einheit</span><select id="pu"><option>mm</option><option>cm</option><option>px</option></select></label>
+<label>DPI<select id="dpi"><option value="96">96 (Web)</option><option value="300">300 (Print)</option></select></label></div><div id="po"></div></div>
+<div class="card"><h3>dvh → px</h3><div class="row">
+<label>dvh<input id="dv" type="number" step="any" value="100"></label>
+<label>Viewport<select id="vp"><option value="1080">Desktop 1080</option><option value="800">Laptop 800</option><option value="844">Mobile 844</option><option value="932">Mobile 932</option><option value="0" data-en="Custom">Eigene Höhe</option></select></label>
+<label><span data-en="Custom height (px)">Eigene Höhe (px)</span><input id="ch" type="number" value="900"></label></div><div id="do"></div></div>
+</div></section>
+
+
+
+<section id="start"><h2 data-en="Starter template">HTML/CSS-Grundgerüst</h2><div class="card"><pre id="tpl">&lt;!DOCTYPE html&gt;
+&lt;html lang="de"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Meine Website&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --bg: #0B0D12;
+      --text: #F1F5F9;
+      --accent: #38BDF8;
+      --size-title: 1.5rem;
+      --size-text: 1rem;
+      --size-small: 0.85rem;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; font-size: var(--size-text); }
+    h1 { font-size: var(--size-title); text-wrap: balance; }
+    small { font-size: var(--size-small); color: var(--accent); }
+    main { max-width: 60rem; margin: 0 auto; padding: 24px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Hallo Welt&lt;/h1&gt;
+    &lt;p&gt;Hier beginnt deine Seite.&lt;/p&gt;
+    &lt;small&gt;Hinweistext&lt;/small&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><button id="ctpl" data-en="Copy template">Code kopieren</button></div><div class="card"><p data-en="1. DOCTYPE and lang: tells the browser this is modern HTML and which language it uses.">1. DOCTYPE und lang: sagt dem Browser, dass es modernes HTML in deutscher Sprache ist.</p><p data-en="2. meta charset: makes sure special characters display correctly.">2. meta charset: sorgt dafür, dass Umlaute richtig erscheinen.</p><p data-en="3. meta viewport: fits the page to the phone width.">3. meta viewport: passt die Seite an die Handybreite an.</p><p data-en="4. :root variables: change colors and 3 font sizes in one place.">4. :root-Variablen: Farben und 3 Schriftgrößen an einer Stelle ändern.</p><p data-en="5. Base rules and main: box-sizing includes padding in the width, balance evens out headings, main holds the content.">5. Grundregeln und main: box-sizing rechnet Innenabstand mit ein, balance verteilt Überschriften, main hält den Inhalt.</p></div>
+<h2 id="vi" data-en="CSS variable inspector">CSS-Variablen-Inspektor</h2>
+<div class="card"><textarea id="css" aria-label="CSS">:root {
+  --space: 1rem;
+  --gap: var(--space);
+  --title: 24px;
+}
+.card { padding: var(--gap); font-size: var(--title); margin: var(--missing, 8px); }</textarea>
+<div class="row"><label><span data-en="Root size (px)">Root-Größe (px)</span><input id="root" type="number" value="16"></label><button id="parse" data-en="Resolve">Auflösen</button></div>
+<div id="vo"></div></div></section>
+<section id="color">
+<h2 data-en="Color &amp;&nbsp;contrast lab">Farb- &amp;&nbsp;Kontrast-Labor</h2>
+<div class="card"><div class="row"><label>HEX<input id="hex" value="#0284C7" maxlength="7"></label><input type="color" id="pick" value="#0284c7" aria-label="Color"><button id="savepal" data-en="Save palette">Palette speichern</button></div><div class="wheel"><canvas id="wheel" width="176" height="176" aria-label="Farbkreis / Color wheel"></canvas><label><span data-en="Saturation">Sättigung</span><input type="range" id="sat" min="0" max="100"></label><label><span data-en="Lightness">Helligkeit</span><input type="range" id="lig" min="0" max="100"></label></div>
+<div class="six" id="quick"></div><div id="co"></div></div>
+<div class="card" id="scanc"><textarea id="scan" aria-label="CSS scan">a { color: #38BDF8; } body { background: #0B0D12; }</textarea><button id="scanb" data-en="Scan CSS block">CSS-Block scannen</button><div class="row" id="so" style="margin-top:12px"></div></div></section>
+
+<section id="db">
+<h2 data-en="Design rule guard">Design-Regel-Wächter</h2>
+<div class="card"><div class="row">
+<label><span data-en="Type">Typ</span><select id="etype"><option value="Token">Design-Token</option><option value="Palette" data-en="Color palette">Farb-Palette</option><option value="Preset" data-en="Unit preset">Einheiten-Preset</option><option value="Snippet">CSS-Snippet</option><option value="Regel" data-en="Code rule">Code-Regel</option></select></label>
+<label><span data-en="Title">Titel</span><input id="etitle"></label></div>
+<textarea id="ebody" aria-label="Inhalt / Content"></textarea>
+<div class="row"><button id="save" class="on" data-en="Save entry">Eintrag speichern</button><button id="cancel" data-en="Clear form">Formular leeren</button></div><p class="hint" id="msg" role="status"></p></div>
+<div class="row"><label><span data-en="Search">Suchen</span><input id="q" type="search"></label><button id="xj">Export JSON</button><button id="xt">Export TXT</button><button id="imp">Import JSON</button><input type="file" id="file" accept=".json" hidden></div>
+<div id="list"></div>
+<h2 id="typo" data-en="Type reference">Typografie-Referenz</h2><p data-en="At most 3 font sizes and 3 weights: the eye sees the hierarchy at once and the page stays calm. The three fonts are alternatives to choose from.">Höchstens 3 Schriftgrößen und 3 Gewichte: Das Auge erkennt die Rangfolge sofort, und die Seite bleibt ruhig. Die drei Schriften sind Alternativen zur Auswahl.</p><div id="fonts" class="three"></div></section>
+
+<section id="glos"><h2 data-en="Beginner glossary">Einsteiger-Glossar</h2><div class="grid" id="gl"></div><h2 data-en="CSS box model">CSS-Box-Modell</h2><div class="box m"><span class="tag">Margin</span><div class="box b"><span class="tag">Border</span><div class="box p"><span class="tag">Padding</span><div class="box c" data-en="Content">Inhalt</div></div></div></div><div class="card"><p data-en="Margin: invisible space to neighbors, so buttons and cards do not stick together.">Margin (Außenabstand): unsichtbarer Abstand zu Nachbarn, damit Buttons und Karten nicht aneinanderkleben.</p><p data-en="Border: the visible edge of the box.">Border (Rahmenlinie): die sichtbare Kante der Box.</p><p data-en="Padding: cushion between border and text, so text does not touch the edge.">Padding (Innenabstand): Polster zwischen Rahmen und Text, damit Schrift nicht am Rand klebt.</p><p data-en="Pro tip: right-click an element, then “Inspect”. The developer tools show the box model in the “Computed” panel or below the styles.">Profi-Tipp: Rechtsklick auf ein Element, dann „Untersuchen“. Die Entwicklerwerkzeuge zeigen das Box-Modell im Bereich „Berechnet“ oder unten bei den Styles.</p></div><div class="card" id="hk"><h3 data-en="What is a widow?">Was ist ein Hurenkind (Widow)?</h3><p data-en="In typesetting, a widow is the last line of a paragraph stranded at the top of the next column or page. A related problem is a single short word alone on the last line. Both disturb reading flow. text-wrap: balance (headings) and text-wrap: pretty (body text) help with the single word, depending on the browser. For page breaks in print there is the CSS widows property.">Im Satz ist ein Hurenkind die letzte Zeile eines Absatzes, die allein oben auf der nächsten Spalte oder Seite steht. Verwandt ist das einzelne kurze Wort, das allein in die letzte Zeile rutscht. Beides stört den Lesefluss und macht den Weißraum unruhig. Gegen das einzelne Wort helfen text-wrap: balance (Überschriften) und text-wrap: pretty (Fließtext), je nach Browser. Für Seitenumbrüche gibt es im Druck die CSS-Eigenschaft widows.</p></div><div class="card"><h3 data-en="Color discipline">Farb-Disziplin</h3><p data-en="1 background color, 1 main text color and 1–2 accent colors. Too many colors create noise and the important button gets lost.">1 Hintergrundfarbe, 1 Haupttextfarbe und 1–2 Akzentfarben. Zu viele Farben erzeugen Rauschen, und der wichtige Button geht unter.</p></div></section>
+<section id="qa">
+<h2 data-en="HTML &amp;&nbsp;CSS pre-launch check">HTML- &amp;&nbsp;CSS-Fehler-Prüfer</h2>
+<div class="card"><textarea id="code" aria-label="index.html" placeholder="<!DOCTYPE html> …"></textarea>
+<div class="row"><button id="check" class="on" data-en="Check code">Code prüfen</button><button id="load" data-en="Load HTML file">HTML-Datei laden</button><input type="file" id="hfile" accept=".html,.htm" hidden></div><div id="qo"></div></div></section>
+
+<div class="row" id="steps"><button id="prev" data-en="Previous step">Vorheriger Schritt</button><button id="next" data-en="Next step">Nächster Schritt</button></div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let lang='de',view='home',edit=null,entries=[],stored=true;
+const L=(d,e)=>lang==='de'?d:e;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=n=>String(+n.toFixed(3));
+const VIEWS=[['units','Einheiten-Brücke','Unit bridge','pt, mm, cm, px, rem, %, dvh'],['color','Farb-Labor','Color lab','HEX, RGB, HSL, WCAG'],['db','Design-Regel-Wächter','Design rule guard','Tokens, Schriften, Box-Modell, Glossar'],['glos','Glossar','Glossary','Box-Modell, Hurenkind, Farbregeln'],['qa','Fehler-Prüfer','QA check','HTML + CSS'],['start','Grundgerüst','Starter template','Starter-Code und CSS-Variablen']];
+function copy(text,btn){
+ const done=ok=>{const old=btn.dataset.old??=btn.textContent,strip=btn.classList.contains('strip');btn.textContent=ok?(strip?'✓':L('Kopiert','Copied')):(strip?'✗':L('Nicht kopiert','Copy failed'));setTimeout(()=>{btn.textContent=old;delete btn.dataset.old},1500)};
+ navigator.clipboard?navigator.clipboard.writeText(text).then(()=>done(true),()=>done(false)):done(false);
+}
+const out=(id,vals)=>{$(id).innerHTML=vals.map(v=>`<div class="line"><span>${esc(v)}</span><button data-copy="${esc(v)}">${L('Kopieren','Copy')}</button></div>`).join('')};
+function units(){
+ const b=+$('base').value||16,t=parseFloat($('tv').value)||0;
+ const px={pt:t*96/72,px:t,rem:t*b,'%':t*b/100}[$('tu').value];
+ out('to',[num(px*.75)+'pt',num(px)+'px',num(px/b)+'rem',num(px/b*100)+'%']);
+ const d=+$('dpi').value,p=parseFloat($('pv').value)||0,u=$('pu').value;
+ const mm=u==='mm'?p:u==='cm'?p*10:p/d*25.4;
+ out('po',[num(mm)+'mm',num(mm/10)+'cm',num(mm/25.4*d)+'px',num(mm/25.4)+'in']);
+ const h=+$('vp').value||+$('ch').value||0;
+ const q=(parseFloat($('dv').value)||0)/100*h;
+ out('do',[num(q)+'px',num(q/b)+'rem',num(q*.75)+'pt',num(q*25.4/96)+'mm']);
+}
+function inspect(){
+ const src=$('css').value.replace(/\/\*[\s\S]*?\*\//g,''),map={},r=+$('root').value||16;
+ const blocks=[...src.matchAll(/:root\s*\{([^}]*)\}/g)].map(m=>m[1]).join(';');
+ for(const m of blocks.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g))map[m[1]]=m[2].trim();
+ const resolve=(val,seen)=>val.replace(/var\(\s*(--[\w-]+)\s*(?:,((?:[^()]|\([^()]*\))*))?\)/g,(all,n,fb)=>{
+  if(n in map&&!seen.includes(n))return resolve(map[n],[...seen,n]);
+  return fb!==undefined?resolve(fb.trim(),seen):L('[nicht definiert]','[undefined]');
+ });
+ const uses=new Set([...Object.keys(map).map(k=>`var(${k})`),...(src.match(/var\((?:[^()]|\([^()]*\))*\)/g)||[])]);
+ const rows=[...uses].map(u=>{
+  const v=resolve(u,[]),m=v.match(/^(-?[\d.]+)(px|rem|pt)$/);
+  let extra='';
+  if(m){const px=+m[1]*{px:1,rem:r,pt:96/72}[m[2]];extra=` = ${num(px/r)}rem = ${num(px)}px`}
+  return `${u} → ${v}${extra}`;
+ });
+ rows.length?$('vo').innerHTML=`<pre>${esc(rows.join('\n'))}</pre><button data-copy="${esc(rows.join('\n'))}">${L('Alles kopieren','Copy all')}</button>`:$('vo').textContent=L('Keine Variablen gefunden.','No variables found.');
+}
+const normHex=s=>{let h=s.trim().replace('#','');if(/^[\da-f]{3}$/i.test(h))h=h.replace(/./g,'$&$&');return /^[\da-f]{6}$/i.test(h)?'#'+h.toUpperCase():null};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function hsl(h){
+ const [r,g,b]=rgb(h).map(x=>x/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,l=(mx+mn)/2;
+ let hu=0;if(d)hu=mx===r?(g-b)/d+6:mx===g?(b-r)/d+2:(r-g)/d+4;
+ return [(hu*60)%360,d?d/(1-Math.abs(2*l-1)):0,l];
+}
+function hsl2hex(h,s,l){
+ const f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};
+ return ('#'+f(0)+f(8)+f(4)).toUpperCase();
+}
+function cname(hex){
+ const [h,s,l]=hsl(hex);
+ if(l<.1)return L('Fast Schwarz','Near black');
+ if(l>.93)return L('Fast Weiß','Near white');
+ const n=s<.15?['Grau','gray']:[[15,'Rot','red'],[45,'Orange','orange'],[70,'Gelb','yellow'],[160,'Grün','green'],[200,'Cyan','cyan'],[255,'Blau','blue'],[290,'Violett','violet'],[345,'Pink','pink'],[361,'Rot','red']].find(x=>h<x[0]).slice(1);
+ const tone=l<.35?['Dunkles ','Dark ']:l>.65?['Helles ','Light ']:['Mittleres ','Medium '];
+ return L(tone[0]+n[0],tone[1]+n[1]);
+}
+const lum=h=>rgb(h).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+const ratio=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)};
+const harmony=hex=>{const [h,s,l]=hsl(hex);return [180,-30,30,120,240].map(d=>hsl2hex((h+d+360)%360,s,l))};
+let W=[0,0,0];
+function color(keep){
+ const h=normHex($('hex').value);
+ if(!h){$('co').textContent=L('Bitte #RGB oder #RRGGBB eingeben.','Enter #RGB or #RRGGBB.');return}
+ $('pick').value=h.toLowerCase();
+ if(keep!==true)W=hsl(h);
+ $('sat').value=W[1]*100;$('lig').value=W[2]*100;wheel();
+ const [hu,sa,l]=hsl(h),v=rgb(h),mx=Math.max(...v),mn=Math.min(...v),k=1-mx/255;
+ const cmyk=v.map(x=>mx?Math.round((1-x/255-k)/(1-k)*100):0).concat(Math.round(k*100));
+ const neon=mx>=225&&(mx-mn)/mx>.75&&!(hu>35&&hu<65);
+ const names=[L('Basisfarbe (0°)','Base (0°)'),L('Komplementär (180°)','Complementary (180°)'),'Analog (−30°)','Analog (+30°)',L('Triade (120°)','Triad (120°)'),L('Triade (240°)','Triad (240°)')];
+ const near=L('Nachbarfarbe, wirkt harmonisch.','Neighbor color, feels harmonious.'),tri=L('Dreieck, setzt Akzente.','Triangle, adds accents.');
+ const why=[L('Dein Ausgangston.','Your starting color.'),L('Gegenpol, erzeugt Kontrast.','Opposite, creates contrast.'),near,near,tri,tri];
+ const cards=[h,...harmony(h)].map((c,i)=>{const [x,y,z]=hsl(c);const steps=[c,...[z+(1-z)*.35,z+(1-z)*.65,z*.6].map(n=>hsl2hex(x,y,n))];
+  return `<div class="card"><h3>${names[i]}</h3><p><strong>${cname(c)}</strong></p><p class="hint">${why[i]}</p><div class="strips">${steps.map(t=>`<button class="strip" style="background:${t}" data-copy="${t}" title="${t}" aria-label="${L('Kopieren','Copy')} ${t}"></button>`).join('')}</div>${steps.map(t=>`<small>${cname(t)} ${t}</small>`).join('<br>')}</div>`}).join('');
+ const con=[['#0B0D12','#F1F5F9',L('Auf Dunkel','On dark')],['#FFFFFF','#0B0D12',L('Auf Weiß','On white')]].map(([bg,fg,t])=>{const c=ratio(h,bg);return `<div class="card" style="background:${bg};color:${fg}"><h3>${t}</h3><div style="color:${h}"><p class="s1 w7">${L('Klare Überschrift','Clear headline')}</p><p>${L('So liest sich dein Fließtext in dieser Farbe.','This is how your body text reads in this color.')}</p></div><strong>${c.toFixed(2)} : 1 · AA ${c>=4.5?'✓':'✗'}</strong></div>`}).join('');
+ $('co').innerHTML=`<h3><span style="color:${h}" class="${ratio(h,'#131720')<4.5&&ratio(h,'#F1F5F9')>ratio(h,'#131720')?'pill':''}">${cname(h)} ${h}</span></h3><p>RGB ${v.join(', ')}<br>HSL ${Math.round(hu)}°, ${Math.round(sa*100)} %, ${Math.round(l*100)} %<br>CMYK (≈) C ${cmyk[0]} % · M ${cmyk[1]} % · Y ${cmyk[2]} % · K ${cmyk[3]} %</p>${neon?`<p class="warn">${L('Print-Warnung: Dieser leuchtende RGB-Ton wirkt gedruckt wahrscheinlich matter.','Print warning: this bright RGB color will probably look duller in print.')}</p>`:''}<div class="three">${cards}</div><div class="two">${con}</div><div class="card"><h3>RGB vs. CMYK</h3><p>${L('RGB sind Lichtfarben für Bildschirme: Alle zusammen ergeben Weiß. CMYK sind Körperfarben für den Druck und decken weniger Farben ab. Der CMYK-Wert hier ist ohne Farbprofil berechnet.','RGB is light for screens: all channels together make white. CMYK is ink for print and covers fewer colors. The CMYK value here is calculated without a color profile.')}</p></div>`;
+}
+function wheel(){
+ const c=$('wheel').getContext('2d'),r=88;c.clearRect(0,0,176,176);
+ const g=c.createConicGradient(0,r,r);for(let i=0;i<=6;i++)g.addColorStop(i/6,`hsl(${i*60},100%,50%)`);
+ c.fillStyle=g;c.beginPath();c.arc(r,r,r,0,7);c.fill();
+ const w=c.createRadialGradient(r,r,0,r,r,r);w.addColorStop(0,'#808080');w.addColorStop(1,'rgba(128,128,128,0)');c.fillStyle=w;c.fill();
+ const a=W[0]*Math.PI/180,d=W[1]*(r-8);c.beginPath();c.arc(r+Math.cos(a)*d,r+Math.sin(a)*d,6,0,7);
+ c.lineWidth=4;c.strokeStyle='#000';c.stroke();c.lineWidth=2;c.strokeStyle='#fff';c.stroke();
+}
+function mix(h,sa,l){W=[h,sa,l];$('hex').value=hsl2hex(h,sa,l);color(true)}
+function aim(e){
+ const b=$('wheel').getBoundingClientRect(),x=(e.clientX-b.left)/b.width*2-1,y=(e.clientY-b.top)/b.height*2-1;
+ const l=W[2]<.05||W[2]>.95?.5:W[2];mix((Math.atan2(y,x)*180/Math.PI+360)%360,Math.min(1,Math.hypot(x,y)),l);
+}
+const QUICK='DC2626 Rot Red,F87171 Koralle Coral,F97316 Orange Orange,FDBA74 Pfirsich Peach,EAB308 Gold Gold,FDE047 Zitrone Lemon,84CC16 Limette Lime,16A34A Grün Green,4D7C0F Oliv Olive,166534 Tanne Pine,6EE7B7 Mint Mint,0D9488 Petrol Teal,06B6D4 Türkis Turquoise,38BDF8 Himmelblau Sky,0284C7 Ozean Ocean,2563EB Königsblau Royal,1E3A8A Marine Navy,172554 Nachtblau Midnight,4F46E5 Indigo Indigo,7C3AED Violett Violet,C4B5FD Flieder Lilac,DB2777 Pink Pink,F9A8D4 Rosa Rose,92400E Braun Brown,475569 Schiefer Slate,F1F5F9 Schnee Snow,1F2937 Anthrazit Charcoal'.split(',').map(x=>x.split(' '));
+function quick(){$('quick').innerHTML=QUICK.map(([h,d,e])=>`<div class="sel"><button data-hex="#${h}" style="--c:#${h}" aria-label="${L(d,e)} #${h}"></button>${L(d,e)}<br>#${h}</div>`).join('')}
+function scan(){
+ const found=[...new Set(($('scan').value.match(/#(?:[\da-f]{6}|[\da-f]{3})\b/gi)||[]).map(normHex))];
+ $('so').innerHTML=found.map(h=>`<button data-hex="${h}"><i class="chip" style="background:${h}"></i>${h}</button>`).join('')||L('Keine HEX-Farben gefunden.','No HEX colors found.');
+}
+const KEY='tdsdb-v1';
+try{const d=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(d))entries=d}catch(e){stored=false}
+function persist(){
+ try{localStorage.setItem(KEY,JSON.stringify(entries));stored=true}catch(e){stored=false}
+ $('msg').textContent=stored?L('Gespeichert.','Saved.'):L('Speichern nicht möglich. Bitte als JSON exportieren.','Could not save. Please export as JSON.');
+}
+function list(){
+ const q=$('q').value.toLowerCase();
+ $('list').innerHTML=entries.filter(e=>(e.type+e.title+e.content).toLowerCase().includes(q)).map(e=>`<div class="card"><span class="badge">${esc(e.type)}</span><h3>${esc(e.title)}</h3><pre>${esc(e.content)}</pre><div class="row"><button data-copy="${esc(e.content)}">${L('Kopieren','Copy')}</button><button data-edit="${esc(e.id)}">${L('Bearbeiten','Edit')}</button><button data-del="${esc(e.id)}">${L('Löschen','Delete')}</button></div></div>`).join('')||`<p class="hint">${L('Keine Einträge. Lege oben den ersten an.','No entries. Create the first one above.')}</p>`;
+}
+function clearForm(){edit=null;$('etitle').value=$('ebody').value=''}
+function add(type,title,content){entries.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),type,title,content});persist();list()}
+function download(fname,text){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=fname;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+const GL=[[':root','Die Zentrale der Seite für Werte, die überall gelten.','The page’s control center for global values.',':root { --blue: #0284C7; }'],
+['var()','Ein Platzhalter, der einen gespeicherten Wert einsetzt.','A placeholder that inserts a stored value.','color: var(--blue);'],
+['rem','Vielfaches der Grundschrift, meist 16px.','Multiple of the root font size, usually 16px.','font-size: 1.5rem;'],
+['dvh','1 % der gerade sichtbaren Fensterhöhe.','1% of the currently visible viewport height.','min-height: 100dvh;'],
+['pt','Druckpunkt, 1/72 Zoll.','Print point, 1/72 inch.','12pt = 16px'],
+['mm','Millimeter, das Maß für Druckformate.','Millimetre, used for print formats.','A4: 210 × 297 mm'],
+['cm','Zehn Millimeter.','Ten millimetres.','1cm = 10mm'],
+['DPI','Bildpunkte pro Zoll: je mehr, desto feiner der Druck.','Dots per inch: more means finer print.','210mm @ 300 DPI = 2480px'],
+['Komplementärfarbe','Die Gegenfarbe im Farbkreis.','The opposite color on the color wheel.','hsl(200 90% 40%) ↔ hsl(20 90% 40%)'],
+['Margin','Abstand außerhalb der Box.','Space outside the box.','margin: 24px;'],
+['Padding','Polster innerhalb der Box.','Space inside the box.','padding: 16px;'],
+['3-Fonts-Regel','Nur drei Schriftgrößen: Titel, Text, Hinweis.','Only three font sizes: title, text, note.','1.5rem, 1rem, 0.85rem']];
+function fonts(){$('fonts').innerHTML=['Montserrat','Inter','Roboto'].map((f,i)=>`<div class="card f${i+1}"><h3>${i+1}. ${f}</h3><p class="s1 w7">${L('Überschrift','Headline')} 1.5rem · 700</p><p class="s2 w6">${L('Zwischentitel','Subheading')} 1rem · 600</p><p class="s2 w4">${L('Fließtext für ruhiges Lesen','Body text for calm reading')} 1rem · 400</p><p class="s3 w4">Label 0.85rem · 400</p><button data-copy="font-family: '${f}', sans-serif;">${L('CSS kopieren','Copy CSS')}</button></div>`).join('')}
+function glossary(){$('gl').innerHTML=GL.map(([t,d,e,c])=>`<div class="card"><h3>${t==='Komplementärfarbe'?L(t,'Complementary color'):t==='3-Fonts-Regel'?L(t,'3-font rule'):t}</h3><p>${L(d,e)}</p><pre>${esc(c)}</pre></div>`).join('')}
+function qa(){
+ const src=$('code').value;if(!src.trim()){$('qo').textContent=L('Bitte zuerst Code einfügen.','Paste code first.');return}
+ const res=[],bad=(lvl,d,e)=>res.push([lvl,L(d,e)]);
+ const noC=src.replace(/<!--[\s\S]*?-->/g,'');
+ const js=[...noC.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).join('\n');
+ const css=[...noC.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g,'');
+ const html=noC.replace(/(<(script|style)\b[^>]*>)[\s\S]*?(<\/\2>)/gi,'$1$3');
+ for(const t of 'html head body header main footer nav section article div span p a ul ol li h1 h2 h3 h4 button label select textarea table tr td form script style'.split(' ')){
+  const o=(html.match(new RegExp(`<${t}(?=[\\s>/])`,'gi'))||[]).length,c=(html.match(new RegExp(`</${t}\\s*>`,'gi'))||[]).length;
+  if(o!==c)bad(2,`<${t}>: ${o} geöffnet, ${c} geschlossen (bei p und li teils erlaubt)`,`<${t}>: ${o} opened, ${c} closed (sometimes valid for p and li)`);
+ }
+ for(const m of js.matchAll(/\b(const|let|var)\s+(top|name|status|location|parent|self|length|history|event|origin|closed)\b/g))
+  bad(['top','location'].includes(m[2])?2:1,`Reservierter Browser-Name: ${m[0]} (kann auch lokal gemeint sein)`,`Reserved browser name: ${m[0]} (may be local)`);
+ const set=(re,map)=>[...new Set([...css.matchAll(re)].map(m=>{const v=m[1].trim().toLowerCase();return map[v]||v}).filter(v=>v!=='inherit'))];
+ const fs=set(/font-size\s*:\s*([^;}!]+)/gi,{}),fw=set(/font-weight\s*:\s*([^;}!]+)/gi,{bold:'700',normal:'400'});
+ if(fs.length>3)bad(1,`${fs.length} Schriftgrößen: ${fs.join(', ')}`,`${fs.length} font sizes: ${fs.join(', ')}`);
+ if(fw.length>3)bad(1,`${fw.length} Schriftgewichte: ${fw.join(', ')}`,`${fw.length} font weights: ${fw.join(', ')}`);
+ if(/(^|[;{\s])font\s*:(?!\s*inherit)/i.test(css))bad(1,'Kurzschreibweise „font:“ bitte manuell prüfen','Check the “font:” shorthand manually');
+ if(!/text-wrap\s*:\s*balance/i.test(css))bad(1,'text-wrap: balance fehlt','text-wrap: balance is missing');
+ const max=Math.max(0,...res.map(r=>r[0]));
+ $('qo').innerHTML=`<h3>${['🟢 '+L('Grün: keine Fehler gefunden','Green: no issues found'),'🟡 '+L('Gelb: bitte nachsehen','Yellow: please review'),'🔴 '+L('Rot: Fehler beheben','Red: fix errors')][max]}</h3><ul>${res.map(r=>`<li>${esc(r[1])}</li>`).join('')}</ul>`;
+}
+function find(){
+ const q=$('gs').value.trim().toLowerCase();
+ const all=[...VIEWS.map(x=>[L(x[1],x[2]),x[3],x[0]]),...GL.map(g=>[g[0],L(g[1],g[2]),'glos']),...entries.map(e=>[e.title,e.content,'db'])];
+ const hit=q?all.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(q)).slice(0,8):[];
+ $('sr').innerHTML=q?`<div class="card">${hit.map(x=>`<div class="line"><span><strong>${esc(x[0])}</strong><br><small>${esc(x[1].slice(0,90))}</small></span><button data-go="${x[2]}">${L('Öffnen','Open')}</button></div>`).join('')||L('Nichts gefunden.','Nothing found.')}</div>`:'';
+}
+const fit=t=>{if(!CSS.supports('field-sizing','content')&&t.offsetParent){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}};
+document.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')fit(e.target)});
+function show(v){
+ view=v;
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('act',s.id===v));
+ const SUB={color:['scanc','CSS-Block scannen','Scan CSS block'],db:['typo','Typografie-Referenz','Type reference'],glos:['hk','Hurenkind (Widow)?','What is a widow?'],start:['vi','Variablen-Inspektor','Variable inspector']};
+ $('nav').innerHTML=VIEWS.map(x=>{const u=SUB[x[0]];return `<div class="dd"><button data-go="${x[0]}">${L(x[1],x[2])}${u?' ▾':''}</button>${u?`<div class="sub"><button data-go="${x[0]}" data-jump="${u[0]}">${L(u[1],u[2])}</button></div>`:''}</div>`}).join('');
+ const i=VIEWS.findIndex(x=>x[0]===v);
+ $('prev').disabled=i<0;$('next').disabled=i===VIEWS.length-1;
+ document.querySelectorAll('textarea').forEach(fit);
+ scrollTo(0,0);
+}
+function render(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.de??=el.innerHTML;el.innerHTML=lang==='de'?el.dataset.de:el.dataset.en});
+ $('tiles').innerHTML=VIEWS.map(x=>`<div class="card"><h2>${L(x[1],x[2])}</h2><p>${x[3]}</p><button data-go="${x[0]}">${L('Öffnen','Open')}</button></div>`).join('');
+ units();inspect();color();scan();list();glossary();fonts();$('qo').innerHTML='';$('msg').textContent='';quick();
+ show(view);find();
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){$('gs').value='';find();show(d.go);if(d.jump)$(d.jump).scrollIntoView()}
+ if(d.lang){lang=d.lang;document.querySelectorAll('[data-lang]').forEach(x=>x.classList.toggle('on',x===b));render()}
+ if(d.copy!==undefined)copy(d.copy,b);
+ if(d.hex){$('hex').value=d.hex;color()}
+ if(d.edit){const e=entries.find(x=>x.id===d.edit);edit=e.id;$('etype').value=e.type;$('etitle').value=e.title;$('ebody').value=e.content;$('etitle').scrollIntoView({block:'center'});$('etitle').focus()}
+ if(d.del){
+  if(!d.sure){d.sure=1;b.textContent=L('Wirklich löschen?','Really delete?');setTimeout(()=>{delete d.sure;b.textContent=L('Löschen','Delete')},3000);return}
+  entries=entries.filter(x=>x.id!==d.del);if(edit===d.del)clearForm();persist();list();
+ }
+});
+$('save').onclick=()=>{
+ const type=$('etype').value,title=$('etitle').value.trim(),content=$('ebody').value;
+ if(!title){$('msg').textContent=L('Bitte einen Titel eingeben.','Please enter a title.');return}
+ const e=entries.find(x=>x.id===edit);
+ if(e){Object.assign(e,{type,title,content});persist();list()}else add(type,title,content);
+ clearForm();
+};
+$('cancel').onclick=clearForm;
+$('q').oninput=list;
+$('gs').oninput=find;
+$('xj').onclick=()=>download('design-datenbank.json',JSON.stringify(entries,null,2));
+$('xt').onclick=()=>download('design-datenbank.txt',entries.map(e=>`[${e.type}] ${e.title}\n${e.content}`).join('\n\n---\n\n'));
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async ev=>{
+ try{
+  const data=JSON.parse(await ev.target.files[0].text());
+  const ok=data.filter(e=>e&&['id','type','title','content'].every(k=>typeof e[k]==='string'));
+  const ids=new Set(ok.map(e=>e.id));
+  entries=[...ok,...entries.filter(e=>!ids.has(e.id))];persist();list();
+  $('msg').textContent+=` ${ok.length} ${L('importiert.','imported.')}`;
+ }catch(e){$('msg').textContent=L('Keine gültige JSON-Datei.','Not a valid JSON file.')}
+ ev.target.value='';
+};
+['tv','tu','base','pv','pu','dpi','dv','vp','ch'].forEach(i=>$(i).oninput=units);
+$('parse').onclick=inspect;
+$('hex').oninput=color;
+$('wheel').onpointerdown=e=>{$('wheel').setPointerCapture(e.pointerId);aim(e)};
+$('wheel').onpointermove=e=>{if(e.buttons)aim(e)};
+$('sat').oninput=$('lig').oninput=()=>mix(W[0],$('sat').value/100,$('lig').value/100);
+$('pick').oninput=()=>{$('hex').value=$('pick').value.toUpperCase();color()};
+$('scanb').onclick=scan;
+$('savepal').onclick=ev=>{const h=normHex($('hex').value);if(h){add('Palette',`${cname(h)} ${h}`,[h,...harmony(h)].join(', '));ev.target.textContent=stored?L('Palette gespeichert','Palette saved'):L('Speichern nicht möglich','Could not save')}};
+$('check').onclick=qa;
+$('load').onclick=()=>$('hfile').click();
+$('hfile').onchange=async ev=>{const f=ev.target.files[0];if(f){$('code').value=await f.text();qa()}ev.target.value=''};
+const move=d=>{const i=VIEWS.findIndex(x=>x[0]===view)+d;show(i<0?'home':VIEWS[i][0])};
+$('prev').onclick=()=>move(-1);
+$('next').onclick=()=>move(1);
+$('ctpl').onclick=e=>copy($('tpl').textContent,e.target);
+const tidy=()=>document.querySelectorAll('p').forEach(el=>el.childNodes.forEach(n=>{if(n.nodeType===3){const t=n.nodeValue.replace(/([.!?]) (?=[A-ZÄÖÜ„“])/g,'$1\n');if(t!==n.nodeValue)n.nodeValue=t}}));
+new MutationObserver(tidy).observe(document.body,{childList:true,subtree:true});
+render();tidy();
+})();
+</script>
+</body>
+</html>
